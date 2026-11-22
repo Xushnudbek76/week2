@@ -12,6 +12,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve('src/index.html'),
+        week12_2: resolve('src/week12_2.html'),
+      },
+      output: {
+        entryFileNames: 'assets/[name].js',
       },
     },
   },
