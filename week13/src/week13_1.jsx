@@ -412,7 +412,7 @@ const file = fileRef.current.files[0];`}
           <h2 id="quiz-title">Which choice is controlled?</h2>
           <div className="quiz-options">
             <p>A · <code>&lt;input defaultValue="Kim" /&gt;</code></p>
-            <p>B · <code>&lt;input ref={inputRef} /&gt;</code></p>
+            <p>B · <code>{'<input ref={inputRef} />'}</code></p>
             <p className="quiz-answer">C · <code>&lt;input value={'{name}'} onChange={'{event => setName(event.target.value)}'} /&gt;</code></p>
             <p>D · <code>&lt;input type="file" /&gt;</code></p>
           </div>
