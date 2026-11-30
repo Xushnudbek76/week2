@@ -2,6 +2,23 @@ import { StrictMode, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './week13_1.css';
 
+const topicLinks = [
+  ['Controlled text inputs', 'Keep text input values synchronized with React state.', 'topic_01_controlled_text_inputs.html'],
+  ['Select and textarea', 'Control dropdowns and multiline text with value and onChange.', 'topic_02_select_and_textarea.html'],
+  ['Checkboxes and radio buttons', 'Manage boolean, multiple-choice, and single-choice inputs.', 'topic_03_checkboxes_and_radio_buttons.html'],
+  ['Multiple inputs, one handler', 'Update related form fields with one shared change handler.', 'topic_04_multiple_inputs_one_handler.html'],
+  ['Form validation', 'Validate form values and provide clear field-level feedback.', 'topic_05_form_validation.html'],
+];
+
+const practiceLinks = [
+  ['Bio field', 'Add a live character count and a 200-character limit.', 'exercise_01_bio_field.html'],
+  ['Contact form', 'Validate required fields and show a success message.', 'exercise_02_contact_form.html'],
+  ['Skill picker', 'Track selected skills and respond to the selection count.', 'exercise_03_skill_picker.html'],
+  ['Multi-step registration', 'Build a three-step form with validation and a review screen.', 'challenge_01_multi_step_registration.html'],
+  ['Course feedback', 'Collect and validate a complete course feedback form.', 'homework_01_course_feedback_form.html'],
+  ['Portfolio form changes', 'See how form validation is used in the portfolio contact form.', 'portfolio-website-changes.html'],
+];
+
 function CodeDisclosure({ children }) {
   return (
     <details className="code-disclosure">
@@ -286,6 +303,7 @@ function App() {
         <a className="wordmark" href="../../index.html" aria-label="Coursework home">XH<span>.</span></a>
         <nav aria-label="Page navigation">
           <a href="#samples">Samples</a>
+          <a href="#course-materials">Lessons</a>
           <a href="#exercises">Exercises</a>
           <a href="#quiz">Quiz</a>
         </nav>
@@ -300,6 +318,7 @@ function App() {
             Make forms predictable: React owns the value, the change event updates state,
             and submit logic stays in JavaScript.
           </p>
+          <p className="student-byline">Xushnudbek <span>·</span> Student ID 202537260</p>
           <div className="render-flow" aria-label="Controlled input flow">
             <span><b>1</b> value</span>
             <i>→</i>
@@ -347,6 +366,38 @@ setForm(previous => ({
   [name]: type === 'checkbox' ? checked : value,
 }));`}</CodeDisclosure>
             </article>
+          </div>
+        </section>
+
+        <section className="section resource-section" id="course-materials" aria-labelledby="materials-title">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">COURSE MATERIALS</p>
+              <h2 id="materials-title">Lessons and guided practice.</h2>
+            </div>
+            <p className="section-note">Open each standalone lesson or exercise for its explanation, working example, and React code.</p>
+          </div>
+          <h3 className="resource-group-title">Topics</h3>
+          <div className="resource-grid">
+            {topicLinks.map(([title, description, file], index) => (
+              <a className="resource-card" href={`./week13_1/${file}`} key={file}>
+                <span>TOPIC {String(index + 1).padStart(2, '0')}</span>
+                <h4>{title}</h4>
+                <p>{description}</p>
+                <b>Open lesson <span aria-hidden="true">↗</span></b>
+              </a>
+            ))}
+          </div>
+          <h3 className="resource-group-title">Exercises, challenge, and homework</h3>
+          <div className="resource-grid">
+            {practiceLinks.map(([title, description, file], index) => (
+              <a className="resource-card" href={`./week13_1/${file}`} key={file}>
+                <span>{index < 3 ? `EXERCISE 0${index + 1}` : index === 3 ? 'CHALLENGE' : index === 4 ? 'HOMEWORK' : 'PORTFOLIO'}</span>
+                <h4>{title}</h4>
+                <p>{description}</p>
+                <b>Open activity <span aria-hidden="true">↗</span></b>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -435,7 +486,7 @@ const file = fileRef.current.files[0];`}
       <footer className="site-footer">
         <a href="../../index.html">Coursework home <span aria-hidden="true">↑</span></a>
         <a href="./index.html">React Forms <span aria-hidden="true">↗</span></a>
-        <span>WEEK 13_1 · REACT FORMS</span>
+        <span>Xushnudbek · ID 202537260</span>
       </footer>
     </div>
   );
