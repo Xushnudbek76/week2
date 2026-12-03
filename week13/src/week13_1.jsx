@@ -305,6 +305,7 @@ function App() {
           <a href="#samples">Samples</a>
           <a href="#course-materials">Lessons</a>
           <a href="#exercises">Exercises</a>
+          <a href="./week13_2/index.html">Week 13_2</a>
           <a href="#quiz">Quiz</a>
         </nav>
         <a className="header-link" href="../../index.html">Coursework <span aria-hidden="true">↗</span></a>
