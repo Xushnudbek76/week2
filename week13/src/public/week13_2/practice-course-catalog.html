@@ -659,7 +659,25 @@
             .cc-links a { padding: 6px 10px; }
         }
         section[aria-labelledby="code-heading"] { display: none !important; }
+        html.embedded-demo body { min-height: 0; padding: 0; display: block; background: transparent; }
+        html.embedded-demo .container { width: 100%; max-width: none; display: block; padding: 0; }
+        html.embedded-demo .skip-link, html.embedded-demo .topbar, html.embedded-demo .hero-card,
+        html.embedded-demo .section-box:not([aria-labelledby="app-heading"]) { display: none !important; }
+        html.embedded-demo .section-box[aria-labelledby="app-heading"] { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+        html.embedded-demo .section-head, html.embedded-demo .cc-try { display: none !important; }
+        html.embedded-demo .cc-browser { width: 100%; border-radius: 14px; }
     </style>
+    <script>
+        if (new URLSearchParams(location.search).has('embed')) {
+            document.documentElement.classList.add('embedded-demo');
+            const sendEmbedHeight = () => parent.postMessage({
+                type: 'week13-embed-resize',
+                height: document.documentElement.scrollHeight,
+            }, location.origin);
+            new ResizeObserver(sendEmbedHeight).observe(document.documentElement);
+            window.addEventListener('load', sendEmbedHeight);
+        }
+    </script>
 
     <!-- React 18 + React Router v6 (UMD builds, pinned) + Babel for JSX in the browser -->
     <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>

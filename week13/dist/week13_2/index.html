@@ -68,14 +68,17 @@
     .resource-card b { display: flex; justify-content: space-between; margin-top: auto; color: var(--green); font-size: .66rem; }
     code { font-family: "SFMono-Regular", Consolas, monospace; font-size: .9em; color: var(--green); }
     .exercise-section { background: #eff0e6; }
-    .exercise-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
-    .exercise-card { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; min-height: 205px; padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+    .exercise-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .exercise-card { min-width: 0; padding: 14px; border: 1px solid var(--line); background: var(--panel); }
     .exercise-heading { display: flex; align-items: start; gap: 12px; }
-    .exercise-heading h3 { margin: 4px 0 0; font-family: Georgia, serif; font-size: 1.28rem; }
+    .exercise-heading h3 { margin: 4px 0 10px; font-family: Georgia, serif; font-size: 1.05rem; }
     .exercise-origin { margin: 0; color: var(--orange); font-size: .61rem; font-weight: 850; letter-spacing: .12em; }
     .exercise-number { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--lime); font-size: .68rem; font-weight: 850; }
-    .exercise-card p.description { min-height: 44px; margin: 16px 0; color: var(--muted); font-size: .76rem; line-height: 1.55; }
-    .exercise-card .open-link { color: var(--green); font-size: .67rem; font-weight: 800; text-decoration: none; }
+    .embedded-frame { display: block; width: 100%; border: 0; background: transparent; }
+    .catalog-frame { height: 720px; }
+    .practice-frame { height: 560px; }
+    #portfolio .resource-grid { grid-template-columns: 1fr; }
+    #portfolio .resource-card.featured { grid-column: auto; min-height: 110px; }
     .takeaways { padding: 74px max(42px, calc((100vw - 1180px) / 2)); background: var(--ink); color: #fff; }
     .takeaways .eyebrow { color: var(--lime); }
     .takeaways ol { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; margin: 30px 0 0; padding: 0; list-style: none; border: 1px solid rgba(255,255,255,.14); }
@@ -96,15 +99,15 @@
     @media (max-width: 650px) {
       .site-header { grid-template-columns: 1fr 1fr; height: 64px; padding: 0 18px; }
       .site-header nav { display: none; }
-      .lesson-hero { min-height: 420px; padding: 52px 18px; }
-      .lesson-hero h1 { font-size: clamp(3.2rem,17vw,5rem); }
-      .render-flow { align-items: stretch; flex-direction: column; max-width: 150px; }
-      .render-flow i { transform: rotate(90deg); align-self: center; }
+      .lesson-hero { min-height: 220px; padding: 32px 18px; }
+      .lesson-hero h1 { font-size: clamp(3rem,13vw,4.5rem); }
       .section { padding: 52px 18px; }
       .section-heading { align-items: start; flex-direction: column; }
       .section-note { max-width: none; }
       .resource-grid, .exercise-grid { grid-template-columns: 1fr; }
       .resource-card.featured { grid-column: auto; }
+      .catalog-frame { height: 720px; }
+      .practice-frame { height: 560px; }
       .takeaways { padding: 52px 18px; }
       .takeaways ol { grid-template-columns: 1fr; }
       .takeaways li { min-height: 110px; border-right: 0; }
@@ -120,7 +123,8 @@
     <header class="site-header">
       <a class="wordmark" href="../../index.html" aria-label="Coursework home">XH<span>.</span></a>
       <nav aria-label="Page navigation">
-        <a href="#practice">Practice</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#practice">Exercises</a>
         <a href="#portfolio">Portfolio</a>
       </nav>
       <a class="header-link" href="../../index.html">Coursework <span aria-hidden="true">↗</span></a>
@@ -129,41 +133,37 @@
     <main id="main-content">
       <section class="lesson-hero" aria-labelledby="lesson-title">
         <p class="eyebrow">WEEK 13_2 <span>/</span> FRIDAY</p>
-        <h1 id="lesson-title">React Router<br><em>&amp; portfolio SPA</em></h1>
-        <p class="lesson-intro">Explore the practice UI and my recreated portfolio.</p>
+        <h1 id="lesson-title">React Router</h1>
         <p class="student-byline">Xushnudbek <span>·</span> Student ID 202537260</p>
-        <div class="render-flow" aria-label="React Router flow">
-          <span><b>1</b> Routes</span><i>→</i>
-          <span><b>2</b> Layout</span><i>→</i>
-          <span><b>3</b> Outlet</span>
+      </section>
+
+      <section class="section resource-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">LIVE APP</p><h2 id="catalog-title">Course Catalog</h2></div>
         </div>
+        <iframe class="embedded-frame catalog-frame" src="practice-course-catalog.html?embed=1" title="Interactive Course Catalog app" loading="lazy"></iframe>
       </section>
 
       <section class="section exercise-section" id="practice" aria-labelledby="practice-title">
         <div class="section-heading">
-          <div><p class="eyebrow">PRACTICE</p><h2 id="practice-title">Try the exercises.</h2></div>
-          <p class="section-note">Open each React Router practice.</p>
+          <div><p class="eyebrow">LIVE PRACTICE</p><h2 id="practice-title">React Router Exercises</h2></div>
         </div>
         <div class="exercise-grid">
           <article class="exercise-card">
             <div class="exercise-heading"><span class="exercise-number">1</span><div><p class="exercise-origin">NAVIGATION</p><h3>Link vs Anchor</h3></div></div>
-            <p class="description">Compare React Router links with normal page links.</p>
-            <a class="open-link" href="e1-link-vs-a.html">Open exercise <span aria-hidden="true">↗</span></a>
+            <iframe class="embedded-frame practice-frame" src="e1-link-vs-a.html?embed=1" title="Interactive Link versus Anchor exercise" loading="lazy"></iframe>
           </article>
           <article class="exercise-card">
             <div class="exercise-heading"><span class="exercise-number">2</span><div><p class="exercise-origin">PARAMETERS</p><h3>Reading URL Parameters</h3></div></div>
-            <p class="description">Read values from a dynamic route.</p>
-            <a class="open-link" href="e2-use-params.html">Open exercise <span aria-hidden="true">↗</span></a>
+            <iframe class="embedded-frame practice-frame" src="e2-use-params.html?embed=1" title="Interactive URL parameters exercise" loading="lazy"></iframe>
           </article>
           <article class="exercise-card">
             <div class="exercise-heading"><span class="exercise-number">3</span><div><p class="exercise-origin">REDIRECT</p><h3>Redirect After Submit</h3></div></div>
-            <p class="description">Move to another route after form submission.</p>
-            <a class="open-link" href="e3-redirect-replace.html">Open exercise <span aria-hidden="true">↗</span></a>
+            <iframe class="embedded-frame practice-frame" src="e3-redirect-replace.html?embed=1" title="Interactive redirect after submit exercise" loading="lazy"></iframe>
           </article>
           <article class="exercise-card">
             <div class="exercise-heading"><span class="exercise-number">4</span><div><p class="exercise-origin">LAYOUT</p><h3>Nested Outlet</h3></div></div>
-            <p class="description">Render child pages inside a shared layout.</p>
-            <a class="open-link" href="e4-outlet.html">Open exercise <span aria-hidden="true">↗</span></a>
+            <iframe class="embedded-frame practice-frame" src="e4-outlet.html?embed=1" title="Interactive nested Outlet exercise" loading="lazy"></iframe>
           </article>
         </div>
       </section>
@@ -171,14 +171,11 @@
       <section class="section resource-section" id="portfolio" aria-labelledby="materials-title">
         <div class="section-heading">
           <div><p class="eyebrow">PORTFOLIO</p><h2 id="materials-title">My portfolio.</h2></div>
-          <p class="section-note">Open my recreated React portfolio.</p>
         </div>
         <div class="resource-grid">
           <a class="resource-card featured" href="https://xushnudbek76.github.io/week2/portfolio.html" target="_blank" rel="noopener noreferrer">
             <span>MY PORTFOLIO</span>
-            <h3>Open Portfolio</h3>
-            <p>View my recreated portfolio website.</p>
-            <b>Open portfolio <span aria-hidden="true">↗</span></b>
+            <h3>Open my portfolio <span aria-hidden="true">↗</span></h3>
           </a>
         </div>
       </section>
@@ -190,5 +187,14 @@
       <span>Xushnudbek · ID 202537260</span>
     </footer>
   </div>
+  <script>
+    window.addEventListener('message', (event) => {
+      if (event.origin !== window.location.origin || event.data?.type !== 'week13-embed-resize') return;
+      const frame = Array.from(document.querySelectorAll('.embedded-frame'))
+        .find((item) => item.contentWindow === event.source);
+      if (!frame || !Number.isFinite(event.data.height)) return;
+      frame.style.height = `${Math.max(300, Math.min(event.data.height, 1400))}px`;
+    });
+  </script>
 </body>
 </html>

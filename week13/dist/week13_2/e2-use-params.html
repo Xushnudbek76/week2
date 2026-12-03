@@ -625,7 +625,26 @@
             .text-input { width: 120px; }
         }
         .code-container { display: none !important; }
+        html.embedded-demo body { min-width: 0; min-height: 0; padding: 0; background: transparent; display: block; }
+        html.embedded-demo .container { width: 100%; max-width: none; display: block; }
+        html.embedded-demo .navbar, html.embedded-demo .card > :not(#demo) { display: none !important; }
+        html.embedded-demo .card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+        html.embedded-demo #demo { margin: 0; }
+        html.embedded-demo #demo > .block-title, html.embedded-demo #demo > .demo-status { display: none !important; }
+        html.embedded-demo .demo-canvas { padding: 0; border: 0; background: transparent; }
+        html.embedded-demo #app-root { max-width: none; }
     </style>
+    <script>
+        if (new URLSearchParams(location.search).has('embed')) {
+            document.documentElement.classList.add('embedded-demo');
+            const sendEmbedHeight = () => parent.postMessage({
+                type: 'week13-embed-resize',
+                height: document.documentElement.scrollHeight,
+            }, location.origin);
+            new ResizeObserver(sendEmbedHeight).observe(document.documentElement);
+            window.addEventListener('load', sendEmbedHeight);
+        }
+    </script>
     <link rel="stylesheet" href="week13-2-theme.css">
 </head>
 <body>
