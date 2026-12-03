@@ -624,6 +624,7 @@
             .mini-nav .mini-nav-label { min-width: 0; width: 100%; }
             .text-input { width: 120px; }
         }
+        .code-container { display: none !important; }
     </style>
     <link rel="stylesheet" href="week13-2-theme.css">
 </head>
@@ -779,7 +780,7 @@ function SignupForm() {
                 <form onSubmit={handleSubmit}>
                     <h4>Sign-up form</h4>
                     <div className="field-row" style={{ marginTop: 8 }}>
-                        <label>Your name<input className="text-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Kahlen" /></label>
+                        <label>Your name<input className="text-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" /></label>
                         <button type="submit" className="demo-btn primary">Submit</button>
                     </div>
                 </form>

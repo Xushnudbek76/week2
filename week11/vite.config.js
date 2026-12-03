@@ -14,6 +14,7 @@ export default defineConfig({
         main: resolve('src/index.html'),
         week11_2: resolve('src/week11_2.html'),
         portfolioWidget: resolve('src/portfolio-widget.jsx'),
+        portfolioApp: resolve('src/portfolio-app.jsx'),
       },
       output: {
         entryFileNames: 'assets/[name].js',
