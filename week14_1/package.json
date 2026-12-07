@@ -1,7 +1,8 @@
 {
-  "name": "week14-1-fetching-data",
+  "name": "week14-1-nodejs-server-lab",
   "private": true,
   "version": "1.0.0",
+  "description": "Week 14_1 Node.js HTTP server lab",
   "type": "module",
   "scripts": {
     "dev": "vite",

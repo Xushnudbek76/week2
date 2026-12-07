@@ -32,7 +32,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (requestUrl.pathname === '/') {
-    sendText(response, 200, 'Welcome to the Week 14_2 Node.js server.');
+    sendText(response, 200, 'Welcome to the Week 14_1 Node.js server.');
     return;
   }
 

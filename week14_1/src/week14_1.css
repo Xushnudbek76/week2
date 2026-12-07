@@ -1,56 +1,164 @@
 @import "../../week13/src/week13_1.css";
 
-.fetch-output {
+.server-steps {
   display: grid;
-  align-content: start;
-  gap: 8px;
-  width: 100%;
-  min-height: 150px;
-  padding: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.server-steps article {
+  min-height: 190px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.server-steps article > b {
+  color: var(--orange);
+  font-size: .68rem;
+  letter-spacing: .12em;
+}
+
+.server-steps h3 {
+  margin: 30px 0 8px;
+  font-family: Georgia, serif;
+  font-size: 1.16rem;
+}
+
+.server-steps p,
+.server-local-note {
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.6;
+}
+
+.server-console {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.request-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.request-controls label {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 750;
+}
+
+.request-controls select,
+.request-controls button {
+  min-height: 40px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
   background: white;
   color: var(--ink);
   font-size: .76rem;
 }
 
-.fetch-output p { margin: 0; }
-.fetch-output .fetch-error { color: var(--red); font-weight: 750; }
-.fetch-output .fetch-meta { color: var(--muted); font-size: .68rem; }
-.fetch-output pre {
+.request-controls button {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+  font-weight: 750;
+}
+
+.request-controls button:hover { background: var(--ink); }
+
+.server-response {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.response-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: .74rem;
+}
+
+.response-heading strong { color: var(--green); }
+.response-heading .response-error { color: var(--red); }
+
+.server-response pre {
   overflow: auto;
+  max-height: 340px;
   margin: 0;
-  padding: 10px;
+  padding: 16px;
   background: var(--ink);
   color: #dceaa1;
-  font-size: .66rem;
+  font-size: .72rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.exercise-demo .user-picker {
+.response-empty,
+.preview-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+.route-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.route-list span {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  padding: 12px;
+  background: var(--panel);
   color: var(--muted);
-  font-size: .68rem;
-  font-weight: 750;
+  font-size: .7rem;
 }
 
-.user-picker select,
-.fetch-output button {
-  min-height: 36px;
-  padding: 6px 9px;
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--ink);
-}
+.route-list b { color: var(--green); }
 
-.fetch-output button {
-  justify-self: start;
-  border-color: var(--ink);
+.run-command {
+  overflow-x: auto;
+  margin: 0;
+  padding: 16px;
   background: var(--ink);
-  color: white;
-  font-size: .68rem;
-  font-weight: 750;
+  color: #dceaa1;
+  font-size: .78rem;
+  line-height: 1.7;
 }
 
-.fetch-output button:disabled { cursor: wait; opacity: .6; }
+.server-local-note { margin: 16px 0 8px; }
+.source-link { color: var(--green); font-size: .72rem; font-weight: 800; text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .server-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .server-steps,
+  .route-list { grid-template-columns: 1fr; }
+  .server-steps article { min-height: auto; }
+  .server-steps h3 { margin-top: 18px; }
+  .server-console { padding: 14px; }
+  .request-controls { align-items: stretch; flex-direction: column; }
+  .request-controls select,
+  .request-controls button { width: 100%; }
+}
