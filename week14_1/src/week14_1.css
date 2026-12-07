@@ -1,0 +1,56 @@
+@import "../../week13/src/week13_1.css";
+
+.fetch-output {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  min-height: 150px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  font-size: .76rem;
+}
+
+.fetch-output p { margin: 0; }
+.fetch-output .fetch-error { color: var(--red); font-weight: 750; }
+.fetch-output .fetch-meta { color: var(--muted); font-size: .68rem; }
+.fetch-output pre {
+  overflow: auto;
+  margin: 0;
+  padding: 10px;
+  background: var(--ink);
+  color: #dceaa1;
+  font-size: .66rem;
+}
+
+.exercise-demo .user-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 750;
+}
+
+.user-picker select,
+.fetch-output button {
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+
+.fetch-output button {
+  justify-self: start;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
+  font-size: .68rem;
+  font-weight: 750;
+}
+
+.fetch-output button:disabled { cursor: wait; opacity: .6; }
