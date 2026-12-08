@@ -159,6 +159,34 @@ document.querySelector('#reset-scores').addEventListener('click', () => {
   renderStudentInputs(sampleStudents);
   renderReport();
 });
+
+const serverStatus = document.querySelector('#server-status');
+const serverOutput = document.querySelector('#server-output');
+const sampleServerData = {
+  course: 'Web Programming',
+  week: '14_2',
+  topic: 'Introduction to Node.js',
+};
+
+document.querySelectorAll('[data-route]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const route = button.dataset.route;
+    if (route === '/') {
+      serverStatus.textContent = '200 OK · text/plain';
+      serverOutput.textContent = 'Welcome';
+    } else if (route === '/time') {
+      serverStatus.textContent = '200 OK · application/json';
+      serverOutput.textContent = JSON.stringify({ time: new Date().toISOString() }, null, 2);
+    } else if (route === '/data') {
+      serverStatus.textContent = '200 OK · application/json';
+      serverOutput.textContent = JSON.stringify(sampleServerData, null, 2);
+    } else {
+      serverStatus.textContent = '404 Not Found · application/json';
+      serverOutput.textContent = JSON.stringify({ error: 'Route not found: /other' }, null, 2);
+    }
+  });
+});
+
 document.querySelector('#download-input').addEventListener('click', () => {
   const current = renderReport();
   if (current) downloadJson('students.json', current.students);

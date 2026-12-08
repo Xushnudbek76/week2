@@ -73,6 +73,15 @@
     .personal-node-grid h3 { margin: 0 0 8px; font-family: Georgia, serif; }
     .personal-node-grid p { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.65; }
     .personal-node-grid code { color: var(--green); }
+    .server-preview { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(260px, 1.3fr); gap: 12px; }
+    .server-preview-panel, .server-preview-result { min-height: 220px; border: 1px solid var(--line); background: var(--paper); }
+    .server-preview-panel { padding: 16px; }
+    .server-preview-panel p { color: var(--muted); font-size: .72rem; }
+    .server-route-button { display: block; width: 100%; margin: 7px 0; min-height: 42px; border: 1px solid var(--line); background: white; color: var(--ink); text-align: left; font-size: .72rem; }
+    .server-route-button:hover { border-color: var(--green); }
+    .server-preview-result { padding: 18px; background: var(--ink); color: #dceaa1; }
+    .server-preview-result strong { display: block; margin-bottom: 12px; color: white; }
+    .server-preview-result pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     @media (max-width: 650px) {
       .calculator-panel { padding: 14px; }
       .grade-summary { grid-template-columns: 1fr; }
@@ -82,6 +91,7 @@
       .grade-boundaries span:last-child { grid-column: 1 / -1; }
       .task-grid { grid-template-columns: 1fr; }
       .personal-node-grid { grid-template-columns: 1fr; }
+      .server-preview { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -142,6 +152,26 @@
             <p>Add visible Node.js coursework elements to the portfolio: server concepts, a live lab link, and project evidence.</p>
             <a href="#personal-node">Review update ↓</a>
           </article>
+        </div>
+      </section>
+
+      <section class="section" id="lab-preview" aria-labelledby="lab-preview-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">LAB · SIMPLE NODE SERVER</p><h2 id="lab-preview-title">Check every route.</h2></div>
+          <p class="section-note">GitHub Pages cannot start a real Node process, so this browser preview demonstrates the server's GET routes.</p>
+        </div>
+        <div class="server-preview">
+          <div class="server-preview-panel">
+            <p><strong>PORT</strong> 3000 from <code>.env</code></p>
+            <button class="server-route-button" type="button" data-route="/">GET / <small>— Welcome</small></button>
+            <button class="server-route-button" type="button" data-route="/time">GET /time <small>— current ISO time</small></button>
+            <button class="server-route-button" type="button" data-route="/data">GET /data <small>— JSON file</small></button>
+            <button class="server-route-button" type="button" data-route="/other">GET /other <small>— 404</small></button>
+          </div>
+          <div class="server-preview-result" role="status" aria-live="polite">
+            <strong id="server-status">Not run yet</strong>
+            <pre id="server-output">Choose a route to preview its response.</pre>
+          </div>
         </div>
       </section>
 
