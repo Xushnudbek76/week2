@@ -1,200 +1,268 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { HashRouter, Link, Route, Routes, useParams } from 'react-router-dom';
+import useFetch from './hooks/useFetch.js';
 import './week14_1.css';
 
-const serverData = {
-  course: 'Web Programming',
-  week: '14_1',
-  topic: 'Node.js HTTP server',
-  routes: ['/', '/time', '/data'],
-  student: {
-    name: 'Xushnudbek',
-    studentId: '202537260',
-  },
-};
+const USERNAME = 'Xushnudbek76';
 
-const requestOptions = [
-  { method: 'GET', path: '/' },
-  { method: 'GET', path: '/time' },
-  { method: 'GET', path: '/data' },
-  { method: 'GET', path: '/missing' },
-  { method: 'POST', path: '/' },
-];
-
-function getDemoResponse(method, path) {
-  if (method !== 'GET') {
-    return {
-      status: 405,
-      statusText: 'Method Not Allowed',
-      headers: { Allow: 'GET', 'Content-Type': 'text/plain; charset=utf-8' },
-      body: 'Method Not Allowed',
-    };
-  }
-
-  if (path === '/') {
-    return {
-      status: 200,
-      statusText: 'OK',
-      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      body: 'Welcome to the Week 14_1 Node.js server.',
-    };
-  }
-
-  if (path === '/time') {
-    return {
-      status: 200,
-      statusText: 'OK',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ time: new Date().toISOString() }, null, 2),
-    };
-  }
-
-  if (path === '/data') {
-    return {
-      status: 200,
-      statusText: 'OK',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(serverData, null, 2),
-    };
-  }
-
-  return {
-    status: 404,
-    statusText: 'Not Found',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ error: `Route not found: ${path}` }, null, 2),
-  };
+function Loading({ label = 'Loading...' }) {
+  return <div className="api-state loading" role="status"><span />{label}</div>;
 }
 
-function RequestTester() {
-  const [selection, setSelection] = useState('GET /');
-  const [response, setResponse] = useState(null);
+function ErrorState({ error }) {
+  return <div className="api-state error" role="alert">{error}</div>;
+}
 
-  function sendRequest() {
-    const option = requestOptions.find(({ method, path }) => `${method} ${path}` === selection);
-    if (!option) return;
-    setResponse({ ...getDemoResponse(option.method, option.path), request: selection });
-  }
+function Profile() {
+  const { data, loading, error } = useFetch(`https://api.github.com/users/${USERNAME}`);
+
+  if (loading) return <Loading label="Loading GitHub profile..." />;
+  if (error) return <ErrorState error={error} />;
+  if (!data) return null;
 
   return (
-    <div className="server-console">
-      <div className="request-controls">
-        <label htmlFor="server-request">Choose a request</label>
-        <select id="server-request" value={selection} onChange={(event) => setSelection(event.target.value)}>
-          {requestOptions.map(({ method, path }) => (
-            <option key={`${method} ${path}`} value={`${method} ${path}`}>{method} {path}</option>
-          ))}
-        </select>
-        <button type="button" onClick={sendRequest}>Send request <span aria-hidden="true">→</span></button>
+    <article className="profile-card">
+      <img src={data.avatar_url} alt={`${data.login} GitHub avatar`} />
+      <div>
+        <p className="eyebrow">GITHUB PROFILE</p>
+        <h2>{data.name || data.login}</h2>
+        <p>{data.bio || 'Building interfaces and learning new things.'}</p>
+        <dl>
+          <div><dt>{data.followers}</dt><dd>followers</dd></div>
+          <div><dt>{data.public_repos}</dt><dd>repos</dd></div>
+          <div><dt>{data.following}</dt><dd>following</dd></div>
+        </dl>
       </div>
-      {response ? (
-        <div className="server-response" aria-live="polite">
-          <div className="response-heading">
-            <span>{response.request}</span>
-            <strong className={response.status >= 400 ? 'response-error' : ''}>
-              {response.status} {response.statusText}
-            </strong>
-          </div>
-          <pre><code>{JSON.stringify(response.headers, null, 2)}{"\n\n"}{response.body}</code></pre>
+    </article>
+  );
+}
+
+function Projects() {
+  const [filter, setFilter] = useState('All');
+  const url = `https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=10`;
+  const { data, loading, error } = useFetch(url);
+  const repos = Array.isArray(data)
+    ? data.filter((repo) => filter === 'All' || repo.language === filter)
+    : [];
+
+  return (
+    <section className="portfolio-api" aria-labelledby="projects-title">
+      <div className="portfolio-toolbar">
+        <div>
+          <p className="eyebrow">LIVE GITHUB DATA</p>
+          <h2 id="projects-title">Projects</h2>
         </div>
-      ) : (
-        <p className="response-empty" aria-live="polite">Choose a route, then send a request to preview its response.</p>
+        <div className="filters" aria-label="Filter repositories by language">
+          {['All', 'JavaScript', 'CSS', 'Python'].map((language) => (
+            <button
+              type="button"
+              key={language}
+              className={filter === language ? 'active' : ''}
+              onClick={() => setFilter(language)}
+              aria-pressed={filter === language}
+            >
+              {language}
+            </button>
+          ))}
+        </div>
+      </div>
+      {loading && <Loading label="Loading repositories..." />}
+      {error && <ErrorState error={error} />}
+      {!loading && !error && (
+        repos.length ? (
+          <div className="repo-grid">
+            {repos.map((repo) => (
+              <article className="repo-card" key={repo.id}>
+                <div className="repo-card-top">
+                  {repo.language && <span className="language-badge">{repo.language}</span>}
+                  <span>{repo.stargazers_count} ★ · {repo.forks_count} forks</span>
+                </div>
+                <h3>{repo.name}</h3>
+                <p>{repo.description || 'No description added.'}</p>
+                {repo.topics?.length > 0 && (
+                  <div className="topics">{repo.topics.slice(0, 4).map((topic) => <span key={topic}>{topic}</span>)}</div>
+                )}
+                <div className="repo-links">
+                  <Link to={`/projects/${encodeURIComponent(repo.name)}`}>View details</Link>
+                  <a href={repo.html_url} target="_blank" rel="noreferrer">GitHub ↗</a>
+                  {repo.homepage && <a href={repo.homepage} target="_blank" rel="noreferrer">Live demo ↗</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : <p className="api-empty">No {filter === 'All' ? '' : filter + ' '}repositories found.</p>
       )}
-      <p className="preview-note">Interactive browser preview. Start the local Node.js server below to make real HTTP requests.</p>
-    </div>
+    </section>
+  );
+}
+
+function RepoDetail() {
+  const { name } = useParams();
+  const repoName = decodeURIComponent(name);
+  const repoUrl = `https://api.github.com/repos/${USERNAME}/${repoName}`;
+  const commitsUrl = `${repoUrl}/commits?per_page=5`;
+  const repoRequest = useFetch(repoUrl);
+  const commitsRequest = useFetch(commitsUrl);
+
+  if (repoRequest.loading) return <Loading label="Loading repository..." />;
+  if (repoRequest.error) return <ErrorState error={repoRequest.error} />;
+  if (!repoRequest.data) return null;
+
+  const repo = repoRequest.data;
+  return (
+    <section className="repo-detail">
+      <Link className="back-link" to="/projects">← All projects</Link>
+      <p className="eyebrow">REPOSITORY DETAIL</p>
+      <h2>{repo.full_name}</h2>
+      <p className="detail-description">{repo.description || 'No description added.'}</p>
+      <div className="detail-stats">
+        <span>{repo.language || 'Unknown'} language</span>
+        <span>{repo.stargazers_count} stars</span>
+        <span>{repo.forks_count} forks</span>
+        <span>{repo.open_issues_count} open issues</span>
+      </div>
+      <div className="detail-links">
+        <a href={repo.html_url} target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+        {repo.homepage && <a href={repo.homepage} target="_blank" rel="noreferrer">View live demo ↗</a>}
+      </div>
+      <h3>Recent commits</h3>
+      {commitsRequest.loading && <Loading label="Loading commits..." />}
+      {commitsRequest.error && <ErrorState error={commitsRequest.error} />}
+      {Array.isArray(commitsRequest.data) && (
+        <ol className="commit-list">
+          {commitsRequest.data.map((commit) => (
+            <li key={commit.sha}>
+              <code>{commit.sha.slice(0, 7)}</code>
+              <span>{commit.commit.message.split('\n')[0]}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}
+
+function PortfolioDemo() {
+  return (
+    <section className="portfolio-demo" aria-label="Live GitHub portfolio demo">
+      <Profile />
+      <Routes>
+        <Route path="/" element={<Projects />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:name" element={<RepoDetail />} />
+      </Routes>
+    </section>
   );
 }
 
 function App() {
   return (
-    <div className="page-shell">
-      <header className="site-header">
-        <a className="wordmark" href="../../index.html" aria-label="Coursework home">XH<span>.</span></a>
-        <nav aria-label="Page navigation">
-          <a href="#lab">Lab</a>
-          <a href="#routes">Try routes</a>
-          <a href="#run">Run it</a>
-        </nav>
-        <a className="header-link" href="../../index.html">Coursework <span aria-hidden="true">↗</span></a>
-      </header>
+    <HashRouter>
+      <div className="page-shell">
+        <header className="site-header">
+          <a className="wordmark" href="../../index.html" aria-label="Coursework home">XH<span>.</span></a>
+          <nav aria-label="Page navigation">
+            <a href="#lesson">Lesson</a>
+            <a href="#states">States</a>
+            <Link to="/projects">Portfolio</Link>
+          </nav>
+          <a className="header-link" href="../../index.html">Coursework <span aria-hidden="true">↗</span></a>
+        </header>
 
-      <main id="main-content">
-        <section className="lesson-hero" aria-labelledby="lesson-title">
-          <p className="eyebrow">WEEK 14_1 <span>/</span> NODE.JS HTTP SERVER</p>
-          <h1 id="lesson-title">A server<br /><em>of your own.</em></h1>
-          <p className="lesson-intro">Build a small HTTP server with Node.js built-ins, handle routes and status codes, and return a JSON file.</p>
-          <p className="student-byline">Xushnudbek <span>·</span> Student ID 202537260</p>
-          <div className="render-flow" aria-label="HTTP request flow">
-            <span><b>1</b> Request</span><i>→</i>
-            <span><b>2</b> Route</span><i>→</i>
-            <span><b>3</b> Response</span>
-          </div>
-        </section>
+        <main id="main-content">
+          <section className="lesson-hero" aria-labelledby="lesson-title" id="lesson">
+            <p className="eyebrow">WEEK 14_1 <span>/</span> API INTEGRATION WITH REACT</p>
+            <h1 id="lesson-title">Real data.<br /><em>Real screens.</em></h1>
+            <p className="lesson-intro">Connect React components to REST APIs with fetch, loading and error states, safe response validation, cleanup, and reusable hooks.</p>
+            <p className="student-byline">Xushnudbek <span>·</span> Student ID 202537260</p>
+            <div className="render-flow" aria-label="API data flow">
+              <span><b>1</b> Component</span><i>→</i>
+              <span><b>2</b> fetch()</span><i>→</i>
+              <span><b>3</b> JSON</span><i>→</i>
+              <span><b>4</b> Screen</span>
+            </div>
+          </section>
 
-        <section className="section resource-section" id="lab" aria-labelledby="lab-title">
-          <div className="section-heading">
-            <div><p className="eyebrow">THE LAB</p><h2 id="lab-title">From request to response.</h2></div>
-            <p className="section-note">Use Node’s built-in <code>http</code> module. No framework required.</p>
-          </div>
-          <div className="server-steps">
-            <article><b>01</b><h3>Create the server</h3><p>Use <code>http.createServer()</code> to receive each request.</p></article>
-            <article><b>02</b><h3>Match the route</h3><p>Read the URL pathname and respond to <code>/</code>, <code>/time</code>, and <code>/data</code>.</p></article>
-            <article><b>03</b><h3>Send a status</h3><p>Return the right status and content type, including a 404 for unknown paths.</p></article>
-            <article><b>04</b><h3>Choose a port</h3><p>Load the port from <code>.env</code> and start listening for requests.</p></article>
-          </div>
-        </section>
+          <section className="section" id="states" aria-labelledby="states-title">
+            <div className="section-heading">
+              <div><p className="eyebrow">THE THREE-STATE PATTERN</p><h2 id="states-title">Always handle the request.</h2></div>
+              <p className="section-note">A request can be loading, successful, or failed. Render explicitly for each state.</p>
+            </div>
+            <div className="state-grid">
+              <article><span>01</span><h3>Loading</h3><pre><code>{`setLoading(true)\nsetError(null)`}</code></pre></article>
+              <article><span>02</span><h3>Success</h3><pre><code>{`if (!response.ok) throw\nsetData(await response.json())`}</code></pre></article>
+              <article><span>03</span><h3>Error</h3><pre><code>{`catch (error)\nsetError(error.message)`}</code></pre></article>
+            </div>
+          </section>
 
-        <section className="section exercise-section" id="routes" aria-labelledby="routes-title">
-          <div className="section-heading">
-            <div><p className="eyebrow">TRY THE ROUTES</p><h2 id="routes-title">Send a request.</h2></div>
-            <p className="section-note">Preview the expected response for each lab route, including the error cases.</p>
-          </div>
-          <RequestTester />
-          <div className="route-list" aria-label="Server route summary">
-            <span><code>GET /</code> <b>200</b> Welcome</span>
-            <span><code>GET /time</code> <b>200</b> Current time</span>
-            <span><code>GET /data</code> <b>200</b> Student data</span>
-            <span><code>Unknown route</code> <b>404</b> Not found</span>
-          </div>
-        </section>
+          <section className="section resource-section" aria-labelledby="fetch-title">
+            <div className="section-heading">
+              <div><p className="eyebrow">CUSTOM HOOK</p><h2 id="fetch-title">Reuse fetch once.</h2></div>
+              <p className="section-note">The <code>useFetch</code> hook adds <code>res.ok</code> checks and abort cleanup for every URL.</p>
+            </div>
+            <div className="code-example">
+              <pre><code>{`function useFetch(url) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-        <section className="section" id="run" aria-labelledby="run-title">
-          <div className="section-heading">
-            <div><p className="eyebrow">RUN THE REAL SERVER</p><h2 id="run-title">Try it on your computer.</h2></div>
-            <p className="section-note">These commands start the runnable server included with your coursework.</p>
-          </div>
-          <pre className="run-command"><code>cd week14_2
-npm install
-cp node-lab/.env.example node-lab/.env
-npm start</code></pre>
-          <p className="server-local-note">Then visit <code>http://localhost:4000/</code>, <code>/time</code>, or <code>/data</code>.</p>
-          <a className="source-link" href="../../week14_2/node-lab/server.js">View the Node.js server source <span aria-hidden="true">↗</span></a>
-        </section>
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.json();
+      })
+      .then(setData)
+      .catch(err => err.name !== 'AbortError' && setError(err.message));
 
-        <section className="takeaways" aria-labelledby="takeaway-title">
-          <p className="eyebrow">KEY TAKEAWAYS</p>
-          <h2 id="takeaway-title">Four things to remember</h2>
-          <ol>
-            <li><b>01</b><span>Check the method and URL.</span></li>
-            <li><b>02</b><span>Send each response only once.</span></li>
-            <li><b>03</b><span>Set the right status and content type.</span></li>
-            <li><b>04</b><span>Handle file and route errors clearly.</span></li>
-            <li><b>05</b><span>Keep the port in your environment.</span></li>
-          </ol>
-        </section>
-      </main>
+    return () => controller.abort();
+  }, [url]);
 
-      <footer className="site-footer">
-        <a href="../../index.html">Coursework home <span aria-hidden="true">↑</span></a>
-        <a href="../../week14_2/index.html">Week 14_2 · Grade calculator <span aria-hidden="true">↗</span></a>
-        <span>Xushnudbek · ID 202537260</span>
-      </footer>
-    </div>
+  return { data, loading, error };
+}`}</code></pre>
+            </div>
+          </section>
+
+          <section className="section safety-section" aria-labelledby="safety-title">
+            <div className="section-heading">
+              <div><p className="eyebrow">RATE LIMITS · CORS · SECRETS</p><h2 id="safety-title">Use APIs safely.</h2></div>
+            </div>
+            <div className="safety-grid">
+              <article><b>Response validation</b><p>A 404 or 500 still resolves from <code>fetch()</code>. Check <code>response.ok</code> before parsing JSON.</p></article>
+              <article><b>Rate limits</b><p>GitHub commonly returns 403 or 429 when requests exceed the limit. Cache results, debounce input, and avoid unnecessary refetches.</p></article>
+              <article><b>CORS</b><p>The browser blocks missing CORS headers. A third-party API may require a server proxy or may need to allow your origin.</p></article>
+              <article><b>Secrets</b><p>Never place paid API keys in <code>VITE_</code> or <code>REACT_APP_</code> variables. Browser variables become public bundle text.</p></article>
+            </div>
+          </section>
+
+          <PortfolioDemo />
+
+          <section className="takeaways" aria-labelledby="takeaway-title">
+            <p className="eyebrow">KEY TAKEAWAYS</p>
+            <h2 id="takeaway-title">Six rules for API integration</h2>
+            <ol>
+              <li><b>01</b><span>GET reads, POST creates, PATCH updates, DELETE removes.</span></li>
+              <li><b>02</b><span>Handle loading, error, and data states.</span></li>
+              <li><b>03</b><span>Check <code>response.ok</code>; fetch does not reject for 4xx.</span></li>
+              <li><b>04</b><span>Abort stale requests when URLs or components change.</span></li>
+              <li><b>05</b><span>Use <code>useParams</code> to turn routes into API URLs.</span></li>
+              <li><b>06</b><span>Keep secrets on a backend, never in browser code.</span></li>
+            </ol>
+          </section>
+        </main>
+
+        <footer className="site-footer">
+          <a href="../../index.html">Coursework home <span aria-hidden="true">↑</span></a>
+          <a href="../../week14_2/index.html">Week 14_2 · Grade calculator <span aria-hidden="true">↗</span></a>
+          <span>Xushnudbek · ID 202537260</span>
+        </footer>
+      </div>
+    </HashRouter>
   );
 }
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <StrictMode><App /></StrictMode>,
 );

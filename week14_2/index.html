@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f2">
-  <meta name="description" content="Week 14_2 student grade calculator challenge by Xushnudbek.">
-  <title>Week 14_2 — Grade Calculator | Xushnudbek</title>
+  <meta name="description" content="Week 14_2 Node.js lab, exercises, grade challenge, and personal-page update by Xushnudbek.">
+  <title>Week 14_2 — Introduction to Node.js | Xushnudbek</title>
   <link rel="stylesheet" href="../week13/src/week13_1.css">
   <style>
     .grade-hero { min-height: 430px; }
@@ -52,6 +52,27 @@
     .grade-boundaries { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
     .grade-boundaries span { padding: 14px; background: var(--paper); color: var(--muted); font-size: .7rem; text-align: center; }
     .grade-boundaries b { display: block; margin-bottom: 5px; color: var(--green); font-family: Georgia, serif; font-size: 1.2rem; }
+    .task-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .task-card {
+      min-height: 230px; padding: 20px; border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .task-card > b { color: var(--orange); font-size: .68rem; letter-spacing: .12em; }
+    .task-card h3 { margin: 28px 0 10px; font-family: Georgia, serif; font-size: 1.15rem; }
+    .task-card p { color: var(--muted); font-size: .74rem; line-height: 1.65; }
+    .task-card code { color: var(--green); font-size: .68rem; }
+    .task-card a { display: inline-block; margin-top: 8px; color: var(--green); font-size: .72rem; font-weight: 850; }
+    .exercise-table { width: 100%; border-collapse: collapse; }
+    .exercise-table th, .exercise-table td { padding: 13px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .exercise-table th { color: var(--green); font-size: .68rem; text-transform: uppercase; }
+    .exercise-table td { color: var(--muted); font-size: .72rem; }
+    .exercise-table td:first-child { width: 95px; color: var(--orange); font-weight: 850; }
+    .exercise-table code { color: var(--ink); }
+    .personal-node-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .personal-node-grid article { padding: 18px; border: 1px solid var(--line); background: var(--paper); }
+    .personal-node-grid h3 { margin: 0 0 8px; font-family: Georgia, serif; }
+    .personal-node-grid p { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.65; }
+    .personal-node-grid code { color: var(--green); }
     @media (max-width: 650px) {
       .calculator-panel { padding: 14px; }
       .grade-summary { grid-template-columns: 1fr; }
@@ -59,6 +80,8 @@
       .summary-card span { margin: 0; }
       .grade-boundaries { grid-template-columns: repeat(2, 1fr); }
       .grade-boundaries span:last-child { grid-column: 1 / -1; }
+      .task-grid { grid-template-columns: 1fr; }
+      .personal-node-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -68,9 +91,10 @@
     <header class="site-header">
       <a class="wordmark" href="../index.html" aria-label="Coursework home">XH<span>.</span></a>
       <nav aria-label="Page navigation">
-        <a href="#calculator">Enter scores</a>
-        <a href="#results">Results</a>
-        <a href="#cli">Run the CLI</a>
+        <a href="#tasks">Four tasks</a>
+        <a href="#calculator">Challenge</a>
+        <a href="#exercises">Exercises 1–4</a>
+        <a href="#personal-node">Personal page</a>
       </nav>
       <a class="header-link" href="../index.html">Coursework <span aria-hidden="true">↗</span></a>
     </header>
@@ -79,12 +103,45 @@
       <section class="lesson-hero grade-hero" aria-labelledby="lesson-title">
         <p class="eyebrow">WEEK 14_2 <span>/</span> NODE.JS CHALLENGE</p>
         <h1 id="lesson-title">Grades in.<br /><em>Report out.</em></h1>
-        <p class="lesson-intro">Create a class grade report with Node.js: read student scores, calculate averages, assign letter grades, and write the results to JSON.</p>
+        <p class="lesson-intro">Complete the four Friday tasks: build an HTTP server, finish Practice Challenge page 13, practice the core Node.js exercises, and update the personal coursework page.</p>
         <p class="student-byline">Xushnudbek <span>·</span> Student ID 202537260</p>
         <div class="render-flow" aria-label="Grade calculator flow">
           <span><b>1</b> Enter scores</span><i>→</i>
           <span><b>2</b> Calculate</span><i>→</i>
           <span><b>3</b> Save report</span>
+        </div>
+      </section>
+
+      <section class="section" id="tasks" aria-labelledby="tasks-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">REQUIRED DELIVERABLES</p><h2 id="tasks-title">Four tasks · 25% each</h2></div>
+          <p class="section-note">A complete Week 14_2 submission includes server work, exercises, the challenge, and the personal-page update.</p>
+        </div>
+        <div class="task-grid">
+          <article class="task-card">
+            <b>01 · 25%</b>
+            <h3>Simple Node server</h3>
+            <p>Built-in <code>http</code> server with GET routes, JSON response, 404 handling, and an environment-controlled port.</p>
+            <a href="#cli">Open lab setup ↓</a>
+          </article>
+          <article class="task-card">
+            <b>02 · 25%</b>
+            <h3>Practice Challenge page 13</h3>
+            <p>Input student scores, calculate averages and letter grades, validate data, and export <code>grades.json</code>.</p>
+            <a href="#calculator">Open challenge ↓</a>
+          </article>
+          <article class="task-card">
+            <b>03 · 25%</b>
+            <h3>Practice Exercises 1–4</h3>
+            <p>File reading, CommonJS modules, directory listing, and a small HTTP server with <code>GET</code> routes.</p>
+            <a href="#exercises">View exercises ↓</a>
+          </article>
+          <article class="task-card">
+            <b>04 · 25%</b>
+            <h3>Personal page update</h3>
+            <p>Add visible Node.js coursework elements to the portfolio: server concepts, a live lab link, and project evidence.</p>
+            <a href="#personal-node">Review update ↓</a>
+          </article>
         </div>
       </section>
 
@@ -149,11 +206,48 @@ npm run grades
 # or: node challenge/grades.js challenge/students.json challenge/grades.json</code></pre>
         <p class="cli-note">The sample input is <a href="challenge/students.json">challenge/students.json</a>; the runnable script is <a href="challenge/grades.js">challenge/grades.js</a>. Download your edited input above and replace the sample JSON to calculate your own class.</p>
       </section>
+
+      <section class="section" id="exercises" aria-labelledby="exercises-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">PRACTICE · EXERCISES 1–4</p><h2 id="exercises-title">Run the Node.js labs.</h2></div>
+          <p class="section-note">Run each exercise from the week14_2 folder and open the source links to inspect the implementation.</p>
+        </div>
+        <table class="exercise-table">
+          <thead><tr><th scope="col">Exercise</th><th scope="col">Run command</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><td>01 · File read</td><td><code>npm run exercise:read-file</code></td><td><a href="exercises/e1-read-file.js">Read JSON synchronously and asynchronously</a></td></tr>
+            <tr><td>02 · Modules</td><td><code>npm run exercise:modules</code></td><td><a href="exercises/e2-modules/main.js">Use CommonJS exports and imports</a></td></tr>
+            <tr><td>03 · List files</td><td><code>node exercises/e3-list-files.js</code></td><td><a href="exercises/e3-list-files.js">List and measure directory contents</a></td></tr>
+            <tr><td>04 · HTTP server</td><td><code>npm run exercise:http</code></td><td><a href="exercises/e4-http-server.js">Create a GET-only server on port 4100</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="personal-node" aria-labelledby="personal-node-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">PERSONAL PAGE UPDATE</p><h2 id="personal-node-title">Node.js belongs in the portfolio.</h2></div>
+          <p class="section-note">The Week 14_2 homepage now documents the server, challenge, exercises, and coursework evidence.</p>
+        </div>
+        <div class="personal-node-grid">
+          <article>
+            <h3>Server-side JavaScript</h3>
+            <p>The page explains the difference between browser JavaScript and Node.js, including the filesystem and built-in <code>http</code> module.</p>
+          </article>
+          <article>
+            <h3>Runnable coursework</h3>
+            <p>The personal coursework navigation links directly to the Week 14_1 API page and this Week 14_2 Node.js lab.</p>
+          </article>
+          <article>
+            <h3>Submitted evidence</h3>
+            <p>Source files, CLI commands, a browser calculator, sample JSON, and generated grade-report output are all visible and downloadable.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <a href="../index.html">Coursework home <span aria-hidden="true">↑</span></a>
-      <a href="../week14_1/dist/index.html">Week 14_1 · Node.js server <span aria-hidden="true">↗</span></a>
+      <a href="../week14_1/dist/index.html">Week 14_1 · API Integration <span aria-hidden="true">↗</span></a>
       <span>Xushnudbek · ID 202537260</span>
     </footer>
   </div>
